@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF4F7">
 <title>Saray Peluquería | Corte, color, alisados y peinados</title>
 <meta name="description" content="Saray Peluquería: cortes, color, mechas, alisados, peinados y tratamientos. Agenda tu cita por WhatsApp.">
 <meta property="og:title" content="Saray Peluquería">
 <meta property="og:description" content="Tu cabello, como siempre lo soñaste. Agenda tu cita por WhatsApp.">
 <meta property="og:image" content="https://kyrosys01-sys.github.io/saray-peluqueria/modelo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+:focus-visible{outline:3px solid #C2185B;outline-offset:3px;border-radius:8px}
+h1,h2{text-wrap:balance}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;color:#2A0E1A;background:#FFF4F7}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -22,7 +27,11 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:16px;background:linear-gradient(135deg,#B0154F,#D81B60 60%,#E8508A);color:#fff;text-decoration:none;border-radius:999px;padding:16px 30px 16px 24px;font-weight:600;font-size:18px;line-height:1.25;box-shadow:0 12px 30px rgba(194,24,91,.32);min-height:56px;transition:transform .15s ease,box-shadow .15s ease}
 .pill:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(194,24,91,.4)}
 .pill .div{width:1.5px;align-self:stretch;background:rgba(255,255,255,.6)}
-.ghost{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border:1.5px solid #C2185B;color:#C2185B;border-radius:999px;text-decoration:none;font-weight:700}
+.ghost{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border:1.5px solid #C2185B;color:#C2185B;border-radius:999px;text-decoration:none;font-weight:700;transition:background-color .15s ease,color .15s ease}
+.ghost:hover{background:#C2185B;color:#fff}
+nav a:hover{text-decoration:underline!important;text-underline-offset:4px}
+.fab:hover{transform:scale(1.06)}
+.fab{transition:transform .15s ease}
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#FFF6F9 0%,#FDE6EE 55%,#F9D3E0 100%)}
 .hero-grid{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:32px;padding-top:24px;padding-bottom:110px}
 .hero-txt{flex:1 1 440px;min-width:0}
@@ -33,7 +42,8 @@ h1{margin:0;font-size:clamp(52px,7.4vw,96px);line-height:.98;letter-spacing:-.5p
 .lead{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:460px;margin:0 0 30px}
 .card{background:#fff;border:1px solid #F6CADA;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(194,24,91,.06)}
 .card .ico{width:48px;height:48px;border-radius:14px;background:#FDE6EE;color:#C2185B;display:flex;align-items:center;justify-content:center}
-.fab{position:fixed;right:20px;bottom:20px;width:64px;height:64px;border-radius:50%;background:#25D366;color:#0B2E18;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:50}
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:#25D366;color:#0B2E18;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:50}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (max-width:700px){.hero-grid{padding-bottom:90px}.pill{font-size:16px}}
 </style>
 </head>
@@ -55,7 +65,7 @@ h1{margin:0;font-size:clamp(52px,7.4vw,96px);line-height:.98;letter-spacing:-.5p
 
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <img src="logo.png" alt="" width="120" style="display:block;width:120px;height:auto;mix-blend-mode:multiply;margin-bottom:6px">
+      <img src="logo.png" alt="" width="120" height="153" style="display:block;width:120px;height:auto;mix-blend-mode:multiply;margin-bottom:6px">
       <h1 class="serif">Tu cabello,<br><em class="serif grad-text">como siempre lo soñaste.</em></h1>
       <svg class="swoosh" aria-hidden="true" width="340" height="22" viewBox="0 0 340 22"><path d="M4 18C90 6 220 2 336 8" stroke="#C2185B" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
       <p class="lead">Cortes, color, alisados y peinados hechos con cariño y detalle.</p>
@@ -69,7 +79,7 @@ h1{margin:0;font-size:clamp(52px,7.4vw,96px);line-height:.98;letter-spacing:-.5p
       </div>
     </div>
     <div class="hero-img">
-      <img src="modelo.jpg" alt="Mujer sonriente con el cabello largo, ondulado y con reflejos">
+      <img src="modelo.jpg" alt="Mujer sonriente con el cabello largo, ondulado y con reflejos" width="482" height="1150" fetchpriority="high">
     </div>
   </div>
 
@@ -99,7 +109,7 @@ h1{margin:0;font-size:clamp(52px,7.4vw,96px);line-height:.98;letter-spacing:-.5p
   <div class="wrap">
     <h2 class="serif" style="margin:0 0 12px;font-size:clamp(38px,4.6vw,56px);line-height:1.05">Nuestro <em class="serif grad-text">trabajo</em></h2>
     <p style="margin:0 0 32px;font-size:18px;color:#5A3A48">Cortes, brushing, lavado, peinados y alisados.</p>
-    <img src="galeria.jpg" alt="Galería de trabajos: corte, secado, lavado, ondas y alisado" loading="lazy" style="display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 20px 50px rgba(176,21,79,.15)">
+    <img src="galeria.jpg" alt="Galería de trabajos: corte, secado, lavado, ondas y alisado" width="1536" height="1024" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 20px 50px rgba(176,21,79,.15)">
   </div>
 </section>
 
@@ -128,7 +138,7 @@ h1{margin:0;font-size:clamp(52px,7.4vw,96px);line-height:.98;letter-spacing:-.5p
 
 <footer style="padding:36px 24px;text-align:center;font-size:14px;color:#5A3A48;background:#FFF4F7">
   <div class="serif" style="font-size:24px;color:#2A0E1A;margin-bottom:6px">Saray <em class="serif mag">Peluquería</em></div>
-  <div>WhatsApp: +57 320 715 2074 · [CIUDAD], Venezuela · [@INSTAGRAM]</div>
+  <div>WhatsApp: +57&nbsp;320&nbsp;715&nbsp;2074 · Venezuela</div>
 </footer>
 
 <a class="fab" href="https://wa.me/573207152074?text=Hola%20Saray%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir a Saray por WhatsApp">
